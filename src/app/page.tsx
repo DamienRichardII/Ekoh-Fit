@@ -46,6 +46,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* DOMAINES */}
+      <section aria-label="Domaines d’intervention" className="border-y border-gold/20 bg-navy-800 text-offwhite">
+        <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-7 md:grid-cols-3 lg:grid-cols-5">
+          {domains.map((d) => { const I = icons[d.icon]; return (
+            <li key={d.title} className="flex items-center gap-3">
+              <I aria-hidden className="h-8 w-8 shrink-0 text-gold" />
+              <span><span className="block text-xs font-bold uppercase tracking-wide">{d.title}</span><span className="block text-xs text-offwhite/70">{d.text}</span></span>
+            </li>); })}
+        </ul>
+      </section>
+
       {/* À PROPOS */}
       <section className="on-light section-y bg-offwhite">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
@@ -60,17 +71,6 @@ export default function Home() {
             <Button href="/a-propos/" className="mt-7">En savoir plus <ArrowRight aria-hidden className="h-4 w-4" /></Button>
           </Reveal>
         </div>
-      </section>
-
-      {/* DOMAINES */}
-      <section aria-label="Domaines d’intervention" className="border-y border-gold/20 bg-navy-800 text-offwhite">
-        <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-7 md:grid-cols-3 lg:grid-cols-5">
-          {domains.map((d) => { const I = icons[d.icon]; return (
-            <li key={d.title} className="flex items-center gap-3">
-              <I aria-hidden className="h-8 w-8 shrink-0 text-gold" />
-              <span><span className="block text-xs font-bold uppercase tracking-wide">{d.title}</span><span className="block text-xs text-offwhite/70">{d.text}</span></span>
-            </li>); })}
-        </ul>
       </section>
 
       {/* AVIS */}
