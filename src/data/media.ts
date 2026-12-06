@@ -31,6 +31,8 @@ export const photos = {
   p75: p("75", 2000, 1333, "50% 55%"),
   p80: p("80", 1400, 1866, "50% 42%"),
   p81: p("81", 1400, 1866, "50% 52%"),
+  p82: p("82", 1400, 2100, "40% 30%"),
+  p83: p("83", 2000, 1333, "50% 35%"),
 } satisfies Record<string, Photo>;
 
 export interface MediaItem {
