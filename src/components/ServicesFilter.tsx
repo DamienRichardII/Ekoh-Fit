@@ -48,7 +48,7 @@ export function ServicesFilter() {
               <Image src="/logo-navy.png" alt="" width={900} height={854} aria-hidden className="h-auto w-44 sm:w-56" />
               <span>
                 <span className="block font-display text-3xl font-bold uppercase sm:text-4xl">Coaching collectif</span>
-                <span className="mt-2 block text-sm text-navy/80">Cours collectif · HandFlow · HandPower · HandJoy</span>
+                <span className="mt-2 block text-sm text-navy/80">Séance en groupe · HandFlow · HandPower · HandJoy</span>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide">Voir le parcours <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
               </span>
             </button>

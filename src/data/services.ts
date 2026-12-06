@@ -16,6 +16,8 @@ export interface Service {
   audience: string;
   /** Âge minimum affiché (ex. « Dès 16 ans »), `undefined` = non précisé */
   ageNote?: string;
+  /** Mention affichée en pastille sur la carte (ex. « 100 % femmes »). */
+  tag?: string;
   /** Jauge de participants (ex. « Limité à 20 personnes »), `undefined` = non précisée */
   capacity?: string;
   steps: string[];
@@ -33,7 +35,7 @@ export const groupLabels: Record<Group, string> = {
 
 export const groupLeads: Record<Group, string> = {
   individuel: "Un coaching personnalisé, construit autour de vos objectifs et adapté à votre santé.",
-  collectif: "Les formules HandFit et le cours collectif, pour progresser en groupe.",
+  collectif: "Les formules HandFit et la séance en groupe, pour progresser ensemble.",
   structures: "Des programmes pour les entreprises et les établissements médico-sociaux.",
 };
 
@@ -84,22 +86,23 @@ export const services: Service[] = [
   /* ───────── Collectif ───────── */
   {
     slug: "cours-collectif",
-    title: "Cours collectif",
-    short: "Un cours en groupe, animé par la coach.",
+    title: "Séance en groupe",
+    short: "Une séance en groupe, animée par la coach.",
     description:
-      "Un cours collectif animé par la coach, avec des exercices adaptés à chaque participant.",
+      "Une séance en groupe animée par la coach, avec des exercices adaptés à chaque participant.",
     group: "collectif",
     duration: null,
     price: "55 €",
     quote: false,
     audience: "Tout public.",
-    steps: ["Cours en groupe animé par la coach", "Exercices adaptés à chaque participant"],
+    steps: ["Séance en groupe animée par la coach", "Exercices adaptés à chaque participant"],
     practical: ["Durée, horaires et lieux : à confirmer"],
     verified: true,
     media: photos.p43,
   },
   {
     slug: "handflow",
+    tag: "100 % femmes",
     title: "HandFlow",
     short: "Séance HandFit 100 % femmes : 20 € la séance ou 50 € les 3 séances.",
     description:
@@ -117,6 +120,7 @@ export const services: Service[] = [
   },
   {
     slug: "handpower",
+    tag: "100 % hommes",
     title: "HandPower",
     short: "Séance HandFit 100 % hommes : 20 € la séance ou 50 € les 3 séances.",
     description:
@@ -134,6 +138,7 @@ export const services: Service[] = [
   },
   {
     slug: "handjoy",
+    tag: "Mixte",
     title: "HandJoy",
     short: "Séance HandFit 100 % mixte : 20 € la séance ou 50 € les 3 séances.",
     description:

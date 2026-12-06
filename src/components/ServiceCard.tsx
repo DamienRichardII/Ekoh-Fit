@@ -16,6 +16,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <div aria-hidden className="absolute inset-0 -z-10"><Media src={s.media?.src ?? null} pos={s.media?.pos} alt="" sizes="(min-width:1280px) 33vw, (min-width:640px) 50vw, 100vw" className="h-full w-full" /></div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-900 via-navy-900/70 to-transparent" />
       <div className="flex flex-col gap-3 p-5 pt-32">
+        {s.tag && <p className="w-fit rounded-pill bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">{s.tag}</p>}
         <h3 className="text-3xl leading-tight">
           <Link href={`/prestations/${s.slug}/`} className="link-u">{s.title}</Link>
         </h3>

@@ -29,7 +29,7 @@ export const demoClients = [
 
 export const demoQuotes = [
   { id: "DV-D01", from: "Structure démo 1", type: "Programme structure", message: "Exemple fictif de demande de devis pour une intervention en structure.", status: "Nouveau" },
-  { id: "DV-D02", from: "Association démo 2", type: "Cours collectif", message: "Exemple fictif de demande de devis pour un groupe.", status: "En cours" },
+  { id: "DV-D02", from: "Association démo 2", type: "Séance en groupe", message: "Exemple fictif de demande de devis pour un groupe.", status: "En cours" },
 ];
 
 export const demoReviews = [

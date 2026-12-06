@@ -8,7 +8,7 @@ import { aboutPhoto } from "@/data/media";
 import { site } from "@/data/site";
 import { profile } from "@/data/profile";
 
-export const metadata: Metadata = { title: "À propos", description: "Karichma EKOH, athlète internationale de handball et coach certifiée APAS : parcours, valeurs et ambitions." };
+export const metadata: Metadata = { title: "À propos", description: "Karichma EKOH, athlète internationale de handball et coach APA : parcours, valeurs et ambitions." };
 
 const values = [
   { Icon: Flame, t: "Discipline", d: "La régularité fait les résultats." },
@@ -38,23 +38,16 @@ export default function Page() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <div className="rounded-card bg-white p-6 shadow-soft"><h2 className="flex items-center gap-2 text-3xl"><Award aria-hidden className="h-6 w-6" /> Qualifications</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-navy/80">{profile.qualifications.map((q) => <li key={q}>{q}</li>)}</ul></div>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-navy/80">{profile.qualifications.map((q) => <li key={q}>{q}</li>)}</ul>
+            <h3 className="mt-5 text-lg font-bold uppercase tracking-wide text-gold-dark">En cours</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-navy/80">{profile.qualificationsInProgress.map((q) => <li key={q}>{q}</li>)}</ul></div>
           <div className="rounded-card bg-white p-6 shadow-soft"><h2 className="text-3xl">Pour qui j’interviens</h2>
             <ul className="mt-3 flex flex-wrap gap-2">{profile.audiences.map((a) => <li key={a} className="rounded-pill bg-navy px-4 py-2 text-sm font-semibold text-offwhite">{a}</li>)}</ul></div>
         </div>
 
         <div className="mt-16">
-          <SectionHeading title="Parcours & palmarès" lead="Un parcours forgé au plus haut niveau. Les étapes clés et les distinctions qui garantissent la qualité de mes interventions." />
-          <ol className="mt-10 grid gap-x-10 gap-y-2 border-l-2 border-gold md:grid-cols-2 md:border-l-0">
-            {profile.timeline.map((t, i) => (
-              <li key={t.year}><Reveal delay={(i % 4) * 70} className="relative border-gold py-3 pl-6 md:border-l-2">
-                <span aria-hidden className="absolute -left-[7px] top-5 h-3 w-3 rounded-full bg-gold md:-left-[7px]" />
-                <p className="font-display text-3xl font-bold text-gold-dark"><span className="text-navy">{t.year}</span></p>
-                <ul className="mt-1 space-y-1 text-navy/85">{t.items.map((it) => <li key={it}>{it}</li>)}</ul>
-              </Reveal></li>
-            ))}
-          </ol>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3">{profile.honours.map((h) => <li key={h} className="flex items-center gap-3 rounded-card bg-navy p-5 font-bold text-offwhite"><Trophy aria-hidden className="h-6 w-6 shrink-0 text-gold" />{h}</li>)}</ul>
+          <h2 className="text-4xl sm:text-5xl">{profile.careerTitle}</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-3">{profile.honours.map((h) => <li key={h} className="flex items-center gap-3 rounded-card bg-navy p-5 font-bold text-offwhite"><Trophy aria-hidden className="h-6 w-6 shrink-0 text-gold" />{h}</li>)}</ul>
         </div>
 
         <div className="mt-16 rounded-card bg-navy p-8 text-offwhite sm:p-12">

@@ -24,6 +24,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Link href="/prestations/" className="link-u mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-bold"><ArrowLeft aria-hidden className="h-4 w-4" /> Toutes les prestations</Link>
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
+            {s.tag && <p className="mb-3 w-fit rounded-pill bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">{s.tag}</p>}
             <SectionHeading as="h1" title={s.title} lead={s.description} />
             {!s.verified && <p className="mt-4 flex gap-2 rounded-lg bg-gold/25 p-3 text-sm font-medium"><Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />Contenu suggéré par la maquette, à confirmer avec la coach.</p>}
             <div className="mt-8 grid gap-8 sm:grid-cols-2">

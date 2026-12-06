@@ -19,7 +19,7 @@ const steps = [
 ];
 const blocks = [
   { photo: photos.p86, t: "Coaching individuel", href: "/prestations/#individuel", cta: "Voir le tarif individuel" },
-  { photo: photos.p83, t: "Cours collectifs", href: "/prestations/#collectif", cta: "Voir les tarifs de groupe" },
+  { photo: photos.p83, t: "Séances en groupe", href: "/prestations/#collectif", cta: "Voir les tarifs de groupe" },
   { photo: photos.p85, t: "Stages et préparation physique", href: "/contact/?prestation=handball-perform", cta: "Me renseigner sur le stage" },
   { photo: photos.p84, t: "Programmes pour les structures", href: "/prestations/#structures", cta: "Voir les programmes" },
 ];
