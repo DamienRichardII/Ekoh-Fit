@@ -28,7 +28,7 @@ export default function Page() {
               {profile.stats.map((st) => <div key={st.label}><dd className="font-display text-4xl font-bold text-gold">{st.value}</dd><dt className="text-xs font-bold uppercase tracking-wide text-offwhite/80">{st.label}</dt></div>)}
             </dl>
           </div>
-          <Media src={aboutPhoto?.src ?? null} pos={aboutPhoto?.pos} alt="La coach EKOHFIT debout dans le gymnase" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[4/5] w-full rounded-card lg:max-h-[38rem]" />
+          <Media src={aboutPhoto?.src ?? null} pos={aboutPhoto?.pos} alt="Portrait de la coach EKOHFIT" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[4/5] w-full rounded-card lg:max-h-[38rem]" />
         </div>
       </section>
 

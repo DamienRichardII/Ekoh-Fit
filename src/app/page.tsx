@@ -1,24 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, Dumbbell, Users, Activity, Trophy, ClipboardCheck, Quote } from "lucide-react";
+import { StagePopup } from "@/components/StagePopup";
 import { Button } from "@/components/Button";
 import { Media } from "@/components/Media";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ServiceCard } from "@/components/ServiceCard";
 import { domains } from "@/data/site";
-import { getService } from "@/data/services";
 import { heroPhoto, aboutPhoto } from "@/data/media";
 import { profile } from "@/data/profile";
 import { reviews } from "@/data/reviews";
 import { site } from "@/data/site";
 
 const icons = { Dumbbell, Users, Activity, Trophy, ClipboardCheck };
-const featured = ["ekohfit-up", "harmony", "offre-particulier", "handfit"].map((s) => getService(s)!);
 
 export default function Home() {
   return (
     <>
+      <StagePopup />
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-navy text-offwhite">
         <div className="absolute inset-0 -z-10 lg:left-[40%]">
@@ -47,6 +46,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* À PROPOS */}
+      <section className="on-light section-y bg-offwhite">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <Reveal><div className="zoom-frame overflow-hidden rounded-card"><Media src={aboutPhoto?.src ?? null} pos={aboutPhoto?.pos} alt="Portrait de la coach EKOHFIT" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" /></div></Reveal>
+          <Reveal delay={120}>
+            <SectionHeading eyebrow="À propos" title={site.coachName ?? "La coach EKOHFIT"} lead={profile.bio[0]} />
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-navy/15 pt-6">
+              {profile.stats.map((st) => (
+                <div key={st.label}><dt className="order-2 text-xs font-bold uppercase tracking-wide text-navy/80">{st.label}</dt><dd className="font-display text-5xl font-bold text-gold-dark">{st.value}</dd></div>
+              ))}
+            </dl>
+            <Button href="/a-propos/" className="mt-7">En savoir plus <ArrowRight aria-hidden className="h-4 w-4" /></Button>
+          </Reveal>
+        </div>
+      </section>
+
       {/* DOMAINES */}
       <section aria-label="Domaines d’intervention" className="border-y border-gold/20 bg-navy-800 text-offwhite">
         <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-7 md:grid-cols-3 lg:grid-cols-5">
@@ -56,35 +71,6 @@ export default function Home() {
               <span><span className="block text-xs font-bold uppercase tracking-wide">{d.title}</span><span className="block text-xs text-offwhite/70">{d.text}</span></span>
             </li>); })}
         </ul>
-      </section>
-
-      {/* PRESTATIONS */}
-      <section className="section-y on-light">
-        <div className="container-x">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading title="Nos prestations" eyebrow="Coaching" />
-            <Link href="/prestations/" className="link-u inline-flex min-h-11 items-center gap-2 font-bold">Voir toutes les prestations <ArrowRight aria-hidden className="h-4 w-4" /></Link>
-          </Reveal>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {featured.map((s, i) => <li key={s.slug}><Reveal delay={i * 90} className="h-full"><ServiceCard service={s} /></Reveal></li>)}
-          </ul>
-        </div>
-      </section>
-
-      {/* À PROPOS */}
-      <section className="bg-navy text-offwhite section-y">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <Reveal><div className="zoom-frame overflow-hidden rounded-card"><Media src={aboutPhoto?.src ?? null} pos={aboutPhoto?.pos} alt="La coach EKOHFIT debout dans le gymnase" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" /></div></Reveal>
-          <Reveal delay={120}>
-            <SectionHeading tone="dark" eyebrow="À propos" title={site.coachName ?? "La coach EKOHFIT"} lead={profile.bio[0]} />
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-gold/30 pt-6">
-              {profile.stats.map((st) => (
-                <div key={st.label}><dt className="order-2 text-xs font-bold uppercase tracking-wide text-offwhite/80">{st.label}</dt><dd className="font-display text-5xl font-bold text-gold">{st.value}</dd></div>
-              ))}
-            </dl>
-            <Button href="/a-propos/" className="mt-7">En savoir plus <ArrowRight aria-hidden className="h-4 w-4" /></Button>
-          </Reveal>
-        </div>
       </section>
 
       {/* AVIS */}
@@ -118,7 +104,7 @@ export default function Home() {
       {/* CTA FINAL */}
       <section className="section-y on-light">
         <Reveal className="container-x">
-          <div className="flex items-center justify-between gap-8 rounded-card bg-gold p-8 text-navy sm:p-12">
+          <div className="flex items-center justify-between gap-8 rounded-card bg-gold-rich p-8 text-navy sm:p-12">
             <div>
               <h2 className="text-4xl sm:text-6xl">Prêt à passer à l’action ?</h2>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">

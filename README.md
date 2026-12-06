@@ -30,8 +30,8 @@ npm run typecheck && npm run lint
 - Le visage de la coach (hero, à propos) est identifié d'après les photos ; à confirmer par la cliente, ainsi que le droit à l'image des autres personnes visibles.
 - Numéro de téléphone, adresse, nom exact du profil Instagram : non fournis. Le lien « Instagram » du header est une redirection l.instagram.com qui mène à la chaîne YouTube : à remplacer dans `src/data/site.ts`.
 - Contenus issus du portfolio Canva (12/11/2026) : nom, présentation, chiffres clés, parcours/palmarès, ambitions, publics, 3 témoignages (`src/data/profile.ts`, `src/data/reviews.ts`). À valider par la cliente ; les dates du parcours suivent la mise en page du Canva.
-- Prestations « Coaching collectif » et « Interventions écoles » : issues de la maquette, marquées « à confirmer », sur devis.
-- Tarifs : la grille tarifaire fournie est utilisée ; le portfolio Canva indique des prestations « sur devis ». À arbitrer avec la cliente. « EKOHFIT Power » (handball, sur devis) vient du Canva.
+- Catalogue : tarif individuel (Coaching fitness, Handball Perform), tarifs de groupe (Cours collectif, HandFlow, HandPower, HandJoy) et programmes pour les structures (Harmony, Vitality, UP — Découverte).
+- Tarifs : la grille tarifaire fournie est utilisée ; le portfolio Canva indique des prestations « sur devis ». À valider avec la cliente (capacités Up et Vitality, détails du Cours collectif).
 - Logo : `public/logo-ekohfit.png` (fond rendu transparent) et `public/logo-mark.png` (favicon : `src/app/icon.png`), issus de `assets/logo.png`.
 
 ## Fonctionnalités simulées

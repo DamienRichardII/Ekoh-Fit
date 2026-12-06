@@ -12,11 +12,11 @@ export interface DemoAppointment {
 
 export const demoAppointments: DemoAppointment[] = [
   { id: "RDV-D01", client: "Client démo A", service: "ekohfit-up", dayOffset: 2, time: "10:00", status: "Confirmé" },
-  { id: "RDV-D02", client: "Client démo B", service: "offre-particulier", dayOffset: 3, time: "15:00", status: "En attente" },
-  { id: "RDV-D03", client: "Client démo C", service: "handfit", dayOffset: 5, time: "17:00", status: "Confirmé" },
+  { id: "RDV-D02", client: "Client démo B", service: "coaching-fitness", dayOffset: 3, time: "15:00", status: "En attente" },
+  { id: "RDV-D03", client: "Client démo C", service: "handflow", dayOffset: 5, time: "17:00", status: "Confirmé" },
   { id: "RDV-D04", client: "Client démo D", service: "harmony", dayOffset: 8, time: "09:00", status: "Confirmé" },
-  { id: "RDV-D05", client: "Client démo A", service: "offre-particulier", dayOffset: -6, time: "14:00", status: "Terminé" },
-  { id: "RDV-D06", client: "Client démo E", service: "handfit", dayOffset: -9, time: "16:00", status: "Terminé" },
+  { id: "RDV-D05", client: "Client démo A", service: "coaching-fitness", dayOffset: -6, time: "14:00", status: "Terminé" },
+  { id: "RDV-D06", client: "Client démo E", service: "handjoy", dayOffset: -9, time: "16:00", status: "Terminé" },
   { id: "RDV-D07", client: "Client démo F", service: "vitality", dayOffset: -14, time: "11:00", status: "Annulé" },
 ];
 
@@ -28,8 +28,8 @@ export const demoClients = [
 ];
 
 export const demoQuotes = [
-  { id: "DV-D01", from: "Structure démo 1", type: "Interventions écoles & structures", message: "Exemple fictif de demande de devis pour une intervention en structure.", status: "Nouveau" },
-  { id: "DV-D02", from: "Association démo 2", type: "Coaching collectif", message: "Exemple fictif de demande de devis pour un groupe.", status: "En cours" },
+  { id: "DV-D01", from: "Structure démo 1", type: "Programme structure", message: "Exemple fictif de demande de devis pour une intervention en structure.", status: "Nouveau" },
+  { id: "DV-D02", from: "Association démo 2", type: "Cours collectif", message: "Exemple fictif de demande de devis pour un groupe.", status: "En cours" },
 ];
 
 export const demoReviews = [

@@ -5,7 +5,9 @@ export const profile = {
     "Athlète internationale de handball, j’accompagne les clubs, mairies, entreprises, associations et écoles avec des interventions sportives sur mesure : fitness, encadrement collectif et handball spécifique.",
     "Je mets mon expérience du haut niveau au service des structures qui veulent transmettre, former et fédérer autour du sport. Chaque intervention est construite avec rigueur : objectifs clairs, séances progressives, sécurité et engagement.",
     "Je travaille aussi bien avec des clubs professionnels qu’avec des écoles primaires ou des associations locales.",
+    "Chaque séance s’adapte aux pathologies et aux caractéristiques de chacun : l’objectif est que toutes et tous puissent pratiquer en sécurité, à leur rythme.",
   ],
+  adaptation: "Chaque séance s’adapte aux pathologies et aux caractéristiques de chacun.",
   stats: [
     { value: "+ 13", label: "Années d’expérience" },
     { value: "+ 50", label: "Structures partenaires" },
@@ -15,7 +17,7 @@ export const profile = {
   ambitions: ["Favoriser l’inclusion sociale", "Agir pour réduire le taux de sédentarité"],
   ambitionLead: "En faisant du handball un sport accessible à tous, pour tous.",
   audiences: ["Collectivités locales", "Entreprises", "Clubs sportifs", "Milieu médico-social"],
-  pedagogy: ["Pédagogie", "Sur mesure", "Flexible"],
+  pedagogy: ["Pédagogie", "Sur mesure", "Adaptée à chacun"],
   qualifications: ["Coach certifiée APAS"],
   timeline: [
     { year: "2013", items: ["CREPS IDF : Châtenay-Malabry", "Sélections EDF : Cadette"] },
@@ -29,5 +31,5 @@ export const profile = {
     { year: "2022", items: ["Participation au championnat du monde", "Qualification TQO Paris 2024"] },
     { year: "2023", items: ["Expériences à l’étranger : Italie et Congo"] },
   ],
-  honours: ["3 médailles d’honneur présidentielles", "5 trophées remportés", "+ de 15 distinctions personnelles"],
+  honours: ["3 médailles d’honneur présidentielles", "5 trophées remportés", "+ de 15 distinctions personnelles", "Hand Ensemble", "Titre professionnel niveau 4"],
 };
