@@ -19,8 +19,8 @@ const steps = [
 ];
 const blocks = [
   { Icon: User, photo: photos.p47, t: "Coaching individuel", pts: ["Coaching fitness : à partir de 40 €, dès 16 ans", "Handball Perform : à partir de 60 €, dès 7 ans", "Séances adaptées aux pathologies et caractéristiques de chacun"], href: "/prestations/#individuel", cta: "Voir le tarif individuel" },
-  { Icon: Users, photo: photos.p75, t: "Cours collectifs", pts: ["Cours collectif : 55 €", "HandFlow (100 % femmes), HandPower (100 % hommes), HandJoy (mixte)", "20 € la séance ou 50 € les 3 séances"], href: "/prestations/#collectif", cta: "Voir les tarifs de groupe" },
-  { Icon: Activity, photo: photos.p17, t: "Stages et préparation physique", pts: ["Prochain stage Hand Perf : du 30 janvier au 5 février 2027", "Travail technique, physique et collectif"], href: "/contact/?prestation=handball-perform", cta: "Me renseigner sur le stage" },
+  { Icon: Users, photo: photos.p80, t: "Cours collectifs", pts: ["Cours collectif : 55 €", "HandFlow (100 % femmes), HandPower (100 % hommes), HandJoy (mixte)", "20 € la séance ou 50 € les 3 séances"], href: "/prestations/#collectif", cta: "Voir les tarifs de groupe" },
+  { Icon: Activity, photo: photos.p81, t: "Stages et préparation physique", pts: ["Prochain stage Hand Perf : du 30 janvier au 5 février 2027", "Travail technique, physique et collectif"], href: "/contact/?prestation=handball-perform", cta: "Me renseigner sur le stage" },
   { Icon: Building2, photo: photos.p43, t: "Programmes pour les structures", pts: ["EKOHFIT Harmony : entreprises, limité à 20 personnes", "EKOHFIT Vitality : établissements médico-sociaux, limité à 10 personnes", "EKOHFIT UP — Découverte : 300 €, à partir de 5 personnes"], href: "/prestations/#structures", cta: "Voir les programmes" },
 ];
 
