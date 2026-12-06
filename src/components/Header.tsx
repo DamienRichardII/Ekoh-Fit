@@ -52,7 +52,7 @@ export function Header() {
         <nav aria-label="Navigation principale" className="hidden items-center gap-6 xl:gap-7 lg:flex">
           {headerNav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-              className={cn("link-u font-semibold", pathname === "/" ? "text-base xl:text-lg" : "text-sm", isActive(n.href) ? "text-gold" : "text-offwhite hover:text-gold")}>{n.label}</Link>
+              className={cn("link-u font-semibold", "text-base xl:text-lg", isActive(n.href) ? "text-gold" : "text-offwhite hover:text-gold")}>{n.label}</Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">

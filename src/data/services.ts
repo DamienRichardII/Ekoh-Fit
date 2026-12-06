@@ -26,8 +26,8 @@ export interface Service {
 }
 
 export const groupLabels: Record<Group, string> = {
-  individuel: "Individuel",
-  collectif: "Collectif",
+  individuel: "Coaching individuel",
+  collectif: "Coaching collectif",
   structures: "Structures",
 };
 
@@ -201,6 +201,7 @@ export const services: Service[] = [
     price: "300 €",
     quote: false,
     audience: "Structures qui souhaitent découvrir le HandFit.",
+    capacity: "À partir de 5 personnes",
     steps: ["1 séance découverte", "Présentation du HandFit et de ses bienfaits"],
     practical: ["Durée et lieu : à confirmer avec la coach", "Le devis varie selon le nombre de participants"],
     verified: true,
