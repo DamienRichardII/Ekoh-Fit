@@ -1,8 +1,8 @@
 /** Source : portfolio Canva EKOHFIT (ekohfit.my.canva.site), consulté le 12/11/2026. */
 export const profile = {
-  headline: "Athlète internationale de handball · Coach APA",
+  headline: "Athlète internationale · Coach de handball · Coach APA",
   bio: [
-    "Athlète internationale de handball, j’accompagne les clubs, mairies, entreprises, associations et écoles avec des interventions sportives sur mesure : fitness, encadrement collectif et handball spécifique.",
+    "Athlète internationale de handball, j’accompagne les clubs, mairies, entreprises, associations et écoles avec des interventions sportives sur mesure : fitness, encadrement collectif et/ou handball spécifique.",
     "Je mets mon expérience du haut niveau au service des structures qui veulent transmettre, former et fédérer autour du sport. Chaque intervention est construite avec rigueur : objectifs clairs, séances progressives, sécurité et engagement.",
     "Je travaille aussi bien avec des clubs professionnels qu’avec des écoles primaires ou des associations locales.",
     "Chaque séance s’adapte aux pathologies et aux caractéristiques de chacun : l’objectif est que toutes et tous puissent pratiquer en sécurité, à leur rythme.",
@@ -22,10 +22,10 @@ export const profile = {
     "Bac Sanitaire et social",
     "BTS Management des unités commerciales",
     "Licence en banque et assurance",
-    "Éducatrice handball (titre 4)",
+    "Éducatrice de handball (titre 4)",
     "Certification coach APA (activité physique adaptée)",
   ],
-  qualificationsInProgress: ["Entraîneur handball (titre 5)"],
+  qualificationsInProgress: ["Entraîneur de handball (titre 5)"],
   careerTitle: "Athlète internationale depuis 2016",
-  honours: ["3 médailles d’honneur présidentielles", "5 trophées remportés", "+ de 15 distinctions personnelles", "Hand Ensemble"],
+  honours: ["3 médailles d’honneur présidentielles", "5 trophées remportés", "+ de 15 distinctions personnelles"],
 };

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowRight, UserRound } from "lucide-react";
 import { headerNav, site } from "@/data/site";
+import { NavLink } from "./NavLink";
 import { Logo } from "./Logo";
 import { Button } from "./Button";
 import { SocialIcon } from "./SocialIcon";
@@ -51,8 +52,8 @@ export function Header() {
         <Logo />
         <nav aria-label="Navigation principale" className="hidden items-center gap-6 xl:gap-7 lg:flex">
           {headerNav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-              className={cn("link-u font-semibold", "text-base xl:text-lg", isActive(n.href) ? "text-gold" : "text-offwhite hover:text-gold")}>{n.label}</Link>
+            <NavLink key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
+              className={cn("link-u font-semibold", "text-base xl:text-lg", isActive(n.href) ? "text-gold" : "text-offwhite hover:text-gold")}>{n.label}</NavLink>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -80,8 +81,8 @@ export function Header() {
       <div id="menu-mobile" ref={panel} data-open={open} inert={!open} className="menu-panel absolute inset-x-0 top-full border-b border-gold/20 bg-navy lg:hidden">
         <nav aria-label="Menu mobile" className="container-x flex max-h-[calc(100dvh-4rem)] flex-col gap-1 overflow-y-auto py-4">
           {headerNav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
-              className={cn("flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold", isActive(n.href) ? "bg-white/5 text-gold" : "text-offwhite hover:bg-white/5")}>{n.label}</Link>
+            <NavLink key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
+              className={cn("flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold", isActive(n.href) ? "bg-white/5 text-gold" : "text-offwhite hover:bg-white/5")}>{n.label}</NavLink>
           ))}
           <ul className="mt-2 flex gap-2 px-1" aria-label="Réseaux sociaux">
             {site.socials.map((so) => (

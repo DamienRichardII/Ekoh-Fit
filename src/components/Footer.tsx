@@ -1,3 +1,4 @@
+import { NavLink } from "./NavLink";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { nav, site } from "@/data/site";
@@ -16,7 +17,7 @@ export function Footer() {
           <h2 className="mb-3 font-display text-xl text-gold">Navigation</h2>
           <ul className="grid grid-cols-2 gap-x-4">
             {nav.map((n) => (
-              <li key={n.href}><Link href={n.href} className="link-u inline-flex min-h-11 items-center text-sm hover:text-gold">{n.label}</Link></li>
+              <li key={n.href}><NavLink href={n.href} className="link-u inline-flex min-h-11 items-center text-sm hover:text-gold">{n.label}</NavLink></li>
             ))}
           </ul>
         </nav>

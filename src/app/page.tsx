@@ -10,7 +10,7 @@ import { domains } from "@/data/site";
 import { heroPhoto, aboutPhoto } from "@/data/media";
 import { profile } from "@/data/profile";
 import { reviews } from "@/data/reviews";
-import { site } from "@/data/site";
+import { site, portfolioUrl } from "@/data/site";
 
 const icons = { Dumbbell, Users, Activity, Trophy, ClipboardCheck };
 
@@ -97,7 +97,7 @@ export default function Home() {
         <Image src="/logo-mark.png" alt="" width={400} height={390} aria-hidden className="absolute -right-16 top-1/2 -z-10 h-auto w-80 -translate-y-1/2 opacity-10" />
         <Reveal className="container-x flex flex-wrap items-center justify-between gap-6">
           <SectionHeading tone="dark" eyebrow="Portfolio" title="Découvrez mon portfolio" />
-          <Button href="/portfolio/">Voir le portfolio <ArrowRight aria-hidden className="h-4 w-4" /></Button>
+          <Button href={portfolioUrl}>Voir le portfolio <ArrowRight aria-hidden className="h-4 w-4" /></Button>
         </Reveal>
       </section>
 

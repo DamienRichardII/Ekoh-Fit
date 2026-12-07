@@ -22,6 +22,7 @@ export function Button(props: LinkProps | BtnProps) {
   const { variant = "gold", className, children } = props;
   const cls = cn(base, variants[variant], className);
   if (props.href !== undefined) {
+    if (/^https?:\/\//.test(props.href)) return <a href={props.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={props.onClick}>{children}</a>;
     return <Link href={props.href} className={cls} onClick={props.onClick}>{children}</Link>;
   }
   const { variant: _v, className: _c, children: _ch, href: _h, ...rest } = props;

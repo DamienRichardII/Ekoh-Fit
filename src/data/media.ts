@@ -103,5 +103,5 @@ export const media: MediaItem[] = [
 ];
 
 /** Photo principale du hero (la coach) et portrait « À propos ». */
-export const heroPhoto: Photo | null = photos.p12;
+export const heroPhoto: Photo | null = { src: "/media/photos/ekohfit-hero.jpg", w: 1500, h: 2250, pos: "52% 52%" };
 export const aboutPhoto: Photo | null = { src: "/media/photos/ekohfit-a-propos.jpg", w: 1024, h: 1536, pos: "50% 22%" };
