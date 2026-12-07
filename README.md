@@ -40,3 +40,7 @@ Seuls des choix non sensibles (prestation, date, créneau) sont gardés en `sess
 
 ## Intégrations futures
 Backend de réservation et agenda, e-mails transactionnels, authentification réelle et protection de l’admin, paiement (Stripe/PayPal), modération des avis, domaine de production (métadonnées `metadataBase`, sitemap).
+
+## Backend (Supabase)
+
+Le backend (réservations, contact, paiement par lien Revolut, administration) est dans `supabase/` : voir `supabase/README.md`. Variables : `.env.example`. Sans variables, le site reste en mode démonstration.

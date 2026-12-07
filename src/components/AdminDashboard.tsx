@@ -7,11 +7,18 @@ import { Tabs } from "./Tabs";
 import { Modal } from "./Modal";
 import { DemoNotice } from "./DemoNotice";
 import { cn } from "@/lib/cn";
+import { backendEnabled } from "@/lib/config";
+import { AdminApp } from "./AdminApp";
 
 const badge = (s: string) => cn("inline-block rounded-pill px-2.5 py-1 text-xs font-bold", s === "Confirmé" && "bg-gold text-navy", s === "En attente" && "bg-navy/10 text-navy", s === "Terminé" && "bg-navy text-offwhite", s === "Annulé" && "bg-red-100 text-red-900");
 const card = "rounded-card border border-navy/10 bg-white p-4 shadow-soft";
 
 export function AdminDashboard() {
+  if (backendEnabled) return <AdminApp />;
+  return <DemoDashboard />;
+}
+
+function DemoDashboard() {
   const [today, setToday] = useState<Date | null>(null);
   const [filter, setFilter] = useState<Status | "Tous">("Tous");
   const [sel, setSel] = useState<DemoAppointment | null>(null);
