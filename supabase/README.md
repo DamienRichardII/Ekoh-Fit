@@ -43,7 +43,7 @@ Pour automatiser plus tard (Make, Zapier, n8n, webhook Revolut), la fonction `ma
    ```bash
    supabase login
    supabase link --project-ref VOTRE_REF
-   supabase secrets set RESEND_API_KEY=... NOTIFY_FROM="EKOHFIT <contact@votre-domaine.fr>" ADMIN_EMAIL=coach@exemple.fr \
+   supabase secrets set RESEND_API_KEY=... NOTIFY_FROM="EKOHFIT <contact@ekohfit.com>" \
      SITE_URL=https://votre-site.fr WEBHOOK_SECRET=$(openssl rand -hex 24) PAYMENT_WEBHOOK_SECRET=$(openssl rand -hex 24)
    supabase functions deploy notify --no-verify-jwt
    supabase functions deploy mark-paid --no-verify-jwt

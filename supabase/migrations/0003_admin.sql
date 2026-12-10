@@ -9,7 +9,7 @@ create or replace function public.admin_create_booking(
   p_status public.booking_status default 'confirmed',
   p_payment public.payment_status default 'unpaid')
 returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare s public.service_settings; t time; v_ref text; v_tok text; v_email text;
 begin
   if not public.is_admin() then raise exception 'Accès refusé.' using errcode = '42501'; end if;
@@ -33,7 +33,7 @@ end $$;
 -- Déplacer une réservation existante vers un autre créneau (même contrôle anti-doublon).
 create or replace function public.admin_move_booking(p_id uuid, p_date date, p_slot text)
 returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare b public.bookings; t time;
 begin
   if not public.is_admin() then raise exception 'Accès refusé.' using errcode = '42501'; end if;

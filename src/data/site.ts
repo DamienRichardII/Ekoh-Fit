@@ -44,6 +44,6 @@ export const domains = [
   { icon: "Dumbbell", title: "Coach sportif", text: "Accompagnement personnalisé" },
   { icon: "Users", title: "Interventions", text: "Clubs · Structures · Écoles" },
   { icon: "Activity", title: "Préparation physique", text: "Individuelle & collective" },
-  { icon: "Trophy", title: "Handball", text: "HandFit : Flow · Power · Joy" },
+  { icon: "Trophy", title: "Handball", text: "EKOH FIT : Hand Flow · Hand Power · Hand Fit · Hand Joy" },
   { icon: "ClipboardCheck", title: "Suivi personnalisé", text: "Bilan, objectifs, progression" },
 ] as const;

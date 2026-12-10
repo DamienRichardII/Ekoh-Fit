@@ -19,6 +19,7 @@ export const profile = {
   audiences: ["Collectivités locales", "Entreprises", "Clubs sportifs", "Milieu médico-social"],
   pedagogy: ["Pédagogie", "Sur mesure", "Adaptée à chacun"],
   qualifications: [
+    "Certificat de compétences de citoyen de sécurité civile (PSC 1)",
     "Bac Sanitaire et social",
     "BTS Management des unités commerciales",
     "Licence en banque et assurance",

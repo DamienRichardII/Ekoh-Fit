@@ -1,6 +1,9 @@
 // Edge Function « notify » — e-mails transactionnels via Resend.
 // Déclenchée par des Database Webhooks (INSERT bookings / UPDATE bookings / INSERT contact_requests).
-// Secrets requis : RESEND_API_KEY, NOTIFY_FROM, ADMIN_EMAIL, SITE_URL, WEBHOOK_SECRET.
+// Secrets requis : RESEND_API_KEY, NOTIFY_FROM, SITE_URL, WEBHOOK_SECRET.
+// Tous les e-mails internes (nouvelle réservation, demande de contact…) vont à l'adresse pro ci-dessous ;
+// elle est aussi l'adresse de réponse (reply-to) des e-mails envoyés aux clients.
+const PRO_EMAIL = "contact@ekohfit.com";
 
 const TITLES: Record<string, string> = {
   "coaching-fitness": "Coaching fitness",
@@ -17,12 +20,17 @@ const TITLES: Record<string, string> = {
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const env = (k: string) => Deno.env.get(k) ?? "";
 
+let lastSend = 0;
 async function send(to: string, subject: string, html: string) {
   if (!to) return;
+  // Resend limite le débit : on espace les envois d'un même déclenchement.
+  const wait = lastSend + 700 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastSend = Date.now();
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env("NOTIFY_FROM"), to: [to], subject, html }),
+    body: JSON.stringify({ from: env("NOTIFY_FROM") || `EKOHFIT <${PRO_EMAIL}>`, to: [to], reply_to: PRO_EMAIL, subject, html }),
   });
   if (!res.ok) console.error("Resend", res.status, await res.text());
 }
@@ -39,7 +47,7 @@ Deno.serve(async (req) => {
   if (req.headers.get("x-webhook-secret") !== env("WEBHOOK_SECRET")) return new Response("Forbidden", { status: 403 });
   const { type, table, record: r, old_record: old } = await req.json();
   const site = env("SITE_URL").replace(/\/$/, "");
-  const admin = env("ADMIN_EMAIL");
+  const admin = PRO_EMAIL;
 
   if (table === "bookings" && type === "INSERT") {
     const track = `${site}/confirmation/?ref=${encodeURIComponent(r.ref)}&t=${encodeURIComponent(r.access_token)}`;

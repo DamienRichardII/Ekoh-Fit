@@ -70,3 +70,35 @@ dialog.modal[open] { animation: panel-in 0.28s var(--ease) both; }
 }
 
 .bg-gold-rich { background-color: #EBC650; }
+
+/* ===== Mode nuit de l'administration (portée limitée à .admin-dark) ===== */
+.admin-dark { background: #0a131d; color: #f5f5f5; color-scheme: dark; }
+.admin-dark :focus-visible { outline-color: var(--gold); }
+.admin-dark .bg-white { background-color: #142333; }
+.admin-dark .bg-offwhite { background-color: #0a131d; }
+.admin-dark .text-navy, .admin-dark h1, .admin-dark h2, .admin-dark h3 { color: #f5f5f5; }
+.admin-dark .text-navy\/60 { color: rgba(245, 245, 245, 0.6); }
+.admin-dark .text-navy\/70 { color: rgba(245, 245, 245, 0.72); }
+.admin-dark .text-navy\/75, .admin-dark .text-navy\/80 { color: rgba(245, 245, 245, 0.8); }
+.admin-dark .border-navy\/10, .admin-dark .divide-navy\/10 > * + * { border-color: rgba(245, 245, 245, 0.12); }
+.admin-dark .border-navy\/15, .admin-dark .border-navy\/20, .admin-dark .border-navy\/25, .admin-dark .border-navy\/40 { border-color: rgba(245, 245, 245, 0.25); }
+.admin-dark .border-navy { border-color: var(--gold); }
+.admin-dark .bg-navy\/5 { background-color: rgba(245, 245, 245, 0.05); }
+.admin-dark .bg-navy\/10, .admin-dark .hover\:bg-navy\/10:hover { background-color: rgba(245, 245, 245, 0.12); }
+.admin-dark .bg-navy { background-color: #2a4059; color: #f5f5f5; }
+.admin-dark .bg-navy.text-gold { color: var(--gold); }
+.admin-dark .bg-gold { color: #0f1b28; }
+.admin-dark .bg-gold\/10 { background-color: rgba(215, 183, 86, 0.14); }
+.admin-dark .text-gold-dark { color: var(--gold); }
+.admin-dark .text-red-800, .admin-dark .text-red-900, .admin-dark .err { color: #fca5a5; }
+.admin-dark .bg-red-100 { background-color: rgba(252, 165, 165, 0.18); color: #fecaca; }
+.admin-dark .shadow-soft { box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.7); }
+.admin-dark .field, .admin-dark input, .admin-dark select, .admin-dark textarea { background-color: #0f1b28; color: #f5f5f5; border-color: rgba(245, 245, 245, 0.28); }
+.admin-dark .field::placeholder, .admin-dark input::placeholder, .admin-dark textarea::placeholder { color: rgba(245, 245, 245, 0.5); }
+.admin-dark .field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(215, 183, 86, 0.4); }
+.admin-dark .admin-toggle { border-color: var(--gold); color: var(--gold); }
+.admin-dark .admin-toggle:hover { background-color: var(--gold); color: #0f1b28; }
+.admin-dark .hover\:bg-navy:hover, .admin-dark .hover\:text-offwhite:hover { background-color: var(--gold); color: #0f1b28; }
+.admin-dark button[role="tab"][aria-selected="false"] { background-color: #142333; color: #f5f5f5; }
+.admin-dark button[role="tab"][aria-selected="true"] { background-color: #2a4059; color: var(--gold); }
+.admin-dark dialog.modal > * { background-color: #0f1b28; color: #f5f5f5; }

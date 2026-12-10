@@ -91,7 +91,7 @@ create index if not exists contact_requests_status_idx on public.contact_request
 
 -- ───────────────────────── Fonctions utilitaires ─────────────────────────
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select exists (select 1 from public.admins a where a.user_id = auth.uid());
 $$;
 
@@ -137,7 +137,7 @@ language sql stable as $$ select (now() at time zone 'Europe/Paris') $$;
 -- Un créneau est pris si : (a) une AUTRE prestation l'occupe (la coach est seule), ou
 -- (b) la même prestation a atteint sa capacité.
 create or replace function public.slot_is_taken(p_day date, p_slot time, p_service text) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select exists (
     select 1 from public.bookings b
     where b.booking_date = p_day and b.slot = p_slot and b.status <> 'cancelled'
@@ -151,13 +151,13 @@ $$;
 
 -- Le créneau existe-t-il dans les horaires, hors fermeture et dans le futur (≥ 2 h) ?
 create or replace function public.slot_is_open(p_day date, p_slot time, p_service text) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select exists (
     select 1
     from public.availability_rules r
     join public.service_settings s on s.slug = p_service
     where r.active and r.weekday = extract(dow from p_day)::int
-      and p_slot >= r.start_time and p_slot + make_interval(mins => s.slot_minutes) <= r.end_time
+      and p_slot >= r.start_time and (extract(epoch from p_slot) / 60) + s.slot_minutes <= (extract(epoch from r.end_time) / 60)
       and (extract(epoch from (p_slot - r.start_time)) / 60)::int % s.slot_minutes = 0
   )
   and not exists (select 1 from public.closures c where c.day = p_day)
@@ -169,7 +169,7 @@ $$;
 -- Créneaux libres d'une prestation sur une période (max 62 jours).
 create or replace function public.get_available_slots(p_service text, p_from date, p_to date)
 returns table (day date, slot text)
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = public, extensions as $$
 declare d date; s record; t time;
 begin
   if p_to < p_from or p_to - p_from > 62 then raise exception 'Période invalide' using errcode = '22023'; end if;
@@ -182,7 +182,7 @@ begin
       from public.availability_rules r,
            generate_series(0, 200) g
       where r.active and r.weekday = extract(dow from d)::int
-        and r.start_time + make_interval(mins => g * s.slot_minutes) + make_interval(mins => s.slot_minutes) <= r.end_time
+        and (g + 1) * s.slot_minutes <= (extract(epoch from (r.end_time - r.start_time)) / 60)
       order by 1
     loop
       if public.slot_is_open(d, t, p_service) and not public.slot_is_taken(d, t, p_service) then
@@ -196,7 +196,7 @@ end $$;
 -- Réglages publics des prestations (sans lien de paiement).
 create or replace function public.get_service_settings()
 returns table (slug text, bookable boolean, capacity int, slot_minutes int, has_payment boolean)
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select slug, bookable, capacity, slot_minutes, payment_url is not null from public.service_settings order by slug;
 $$;
 
@@ -205,7 +205,7 @@ create or replace function public.create_booking(
   p_service text, p_date date, p_slot text, p_name text, p_email text,
   p_phone text default null, p_message text default null, p_hp text default null)
 returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare s public.service_settings; t time; v_ref text; v_tok text; v_id uuid; v_name text; v_email text;
 begin
   if coalesce(p_hp, '') <> '' then return json_build_object('ok', true, 'ref', 'EKO-OK'); end if; -- robot : on fait semblant
@@ -242,7 +242,7 @@ $$;
 
 -- Suivi par lien (ref + jeton reçu à la réservation).
 create or replace function public.get_booking(p_ref text, p_token text) returns json
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = public, extensions as $$
 declare b public.bookings;
 begin
   select * into b from public.bookings where ref = upper(btrim(p_ref)) and access_token = btrim(p_token);
@@ -252,7 +252,7 @@ end $$;
 
 -- Retrouver une réservation avec son code et son e-mail (page « Mon compte », sans compte client).
 create or replace function public.lookup_booking(p_ref text, p_email text) returns json
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = public, extensions as $$
 declare b public.bookings;
 begin
   select * into b from public.bookings where ref = upper(btrim(p_ref)) and lower(email) = lower(btrim(p_email));
@@ -262,7 +262,7 @@ end $$;
 
 -- Annulation par le client (jusqu'à 24 h avant).
 create or replace function public.cancel_booking(p_ref text, p_email text, p_token text default null) returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare b public.bookings;
 begin
   select * into b from public.bookings
@@ -281,7 +281,7 @@ end $$;
 create or replace function public.create_contact_request(
   p_type text, p_name text, p_email text, p_phone text, p_message text,
   p_prestation text default null, p_hp text default null) returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare v_email text := lower(btrim(coalesce(p_email, '')));
 begin
   if coalesce(p_hp, '') <> '' then return json_build_object('ok', true); end if;
