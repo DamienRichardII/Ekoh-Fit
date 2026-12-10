@@ -5,8 +5,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send } from "lucide-react";
 import { Button } from "./Button";
-import { DemoNotice } from "./DemoNotice";
-import { backendEnabled } from "@/lib/config";
 import { createContactRequest } from "@/lib/api";
 
 const schema = z.object({
@@ -44,9 +42,9 @@ export function ContactForm() {
   if (done) {
     return (
       <div role="status" className="panel-in rounded-card border border-navy/15 bg-white p-6 shadow-soft">
-        <h2 className="text-3xl">{backendEnabled ? "Message envoyé" : "Simulation terminée"}</h2>
-        <p className="mt-3 text-navy/80">{backendEnabled ? "Merci ! Votre message a bien été transmis. Un e-mail de confirmation vous a été envoyé et nous vous répondons rapidement." : "Aucun message n’a été transmis et aucune donnée n’a été conservée."}</p>
-        <Button variant="navy" className="mt-5" onClick={() => { reset(); setDone(false); }}>{backendEnabled ? "Envoyer un autre message" : "Nouvelle simulation"}</Button>
+        <h2 className="text-3xl">Message envoyé</h2>
+        <p className="mt-3 text-navy/80">Merci ! Votre message a bien été transmis. Un e-mail de confirmation vous a été envoyé et nous vous répondons rapidement.</p>
+        <Button variant="navy" className="mt-5" onClick={() => { reset(); setDone(false); }}>Envoyer un autre message</Button>
       </div>
     );
   }
@@ -54,7 +52,6 @@ export function ContactForm() {
   const E = ({ id }: { id: keyof Values }) => (errors[id] ? <p id={`${id}-err`} role="alert" className="err">{errors[id]?.message}</p> : null);
   return (
     <form onSubmit={handleSubmit(async (v) => {
-      if (!backendEnabled) { setDone(true); return; }
       setSending(true); setError(null);
       try {
         const hp = (document.getElementById("website") as HTMLInputElement | null)?.value;
@@ -63,7 +60,6 @@ export function ContactForm() {
       } catch (e) { setError(e instanceof Error ? e.message : "Envoi impossible."); }
       finally { setSending(false); }
     })} noValidate className="space-y-5 rounded-card border border-navy/10 bg-white p-5 shadow-soft sm:p-7">
-      {!backendEnabled && <DemoNotice>Démonstration : l’envoi est simulé. Aucun message n’est transmis et vos saisies ne sont pas conservées.</DemoNotice>}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label htmlFor="website">Ne pas remplir</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div><label htmlFor="name" className="mb-1.5 block text-sm font-bold">Nom</label><input id="name" autoComplete="name" className="field" {...register("name")} {...f("name")} /><E id="name" /></div>
       <div><label htmlFor="email" className="mb-1.5 block text-sm font-bold">E-mail</label><input id="email" type="email" autoComplete="email" className="field" {...register("email")} {...f("email")} /><E id="email" /></div>
@@ -75,7 +71,7 @@ export function ContactForm() {
         </select><E id="type" /></div>
       <div><label htmlFor="message" className="mb-1.5 block text-sm font-bold">Message</label><textarea id="message" rows={5} className="field" {...register("message")} {...f("message")} /><E id="message" /></div>
       {error && <p role="alert" className="err">{error}</p>}
-      <Button type="submit" disabled={sending} className="w-full sm:w-auto">{sending ? "Envoi…" : backendEnabled ? "Envoyer" : "Envoyer (démonstration)"} <Send aria-hidden className="h-4 w-4" /></Button>
+      <Button type="submit" disabled={sending} className="w-full sm:w-auto">{sending ? "Envoi…" : "Envoyer"} <Send aria-hidden className="h-4 w-4" /></Button>
     </form>
   );
 }

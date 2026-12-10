@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { nav, site } from "@/data/site";
 import { Logo } from "./Logo";
-import { backendEnabled } from "@/lib/config";
 
 export function Footer() {
   const { email, phone, city } = site.contact;
@@ -30,9 +29,7 @@ export function Footer() {
             {city && <li className="flex gap-2"><MapPin aria-hidden className="h-4 w-4 mt-0.5" />{city}</li>}
             {!email && !phone && !city && <li className="text-offwhite/70">Coordonnées bientôt disponibles. En attendant, utilisez le <Link href="/contact/" className="link-u text-gold">formulaire de contact</Link>.</li>}
           </ul>
-          {backendEnabled
-            ? <p className="mt-5 text-xs text-offwhite/60"><Link href="/mon-compte/" className="link-u">Retrouver ma réservation</Link></p>
-            : <p className="mt-5 text-xs text-offwhite/60">Interfaces de démonstration : <Link href="/mon-compte/" className="link-u">espace client</Link> · <Link href="/admin/" className="link-u">administration</Link></p>}
+          <p className="mt-5 text-xs text-offwhite/60"><Link href="/mon-compte/" className="link-u">Retrouver ma réservation</Link></p>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-offwhite/60">© {new Date().getFullYear()} EKOHFIT — Tous droits réservés</div>

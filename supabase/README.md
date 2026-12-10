@@ -1,8 +1,8 @@
 # Backend Supabase — EKOHFIT
 
 Ce dossier contient tout le backend : base de données sécurisée, réservations, demandes de contact,
-paiement par lien Revolut et e-mails. Le site reste en **mode démonstration** tant que les variables
-`NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` ne sont pas renseignées.
+paiement par lien Revolut et e-mails. Tant que les variables `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` ne sont pas renseignées,
+les pages de réservation, de suivi et d’administration affichent « indisponible ».
 
 ## Ce que fait le backend
 
@@ -18,7 +18,7 @@ paiement par lien Revolut et e-mails. Le site reste en **mode démonstration** t
 ## Mise en route (≈ 20 minutes)
 
 1. **Créer le projet** sur https://supabase.com (région : Europe, ex. Paris/Frankfurt).
-2. **Créer la base** : *SQL Editor* → coller le contenu de `migrations/0001_schema.sql`, *Run*, puis `migrations/0002_seed.sql`, *Run*.
+2. **Créer la base** : *SQL Editor* → coller le contenu de `migrations/0001_schema.sql`, *Run*, puis `migrations/0002_seed.sql`, *Run*, puis `migrations/0003_admin.sql`, *Run* (création et déplacement de réservations par l’admin).
 3. **Créer le compte admin** : *Authentication → Users → Add user* (e-mail + mot de passe, cocher « Auto confirm »). Puis, dans le SQL Editor :
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'EMAIL_DE_LA_COACH';
@@ -68,6 +68,7 @@ Content-Type: application/json
 ## Fichiers
 - `migrations/0001_schema.sql` — tables, règles de sécurité (RLS), fonctions publiques.
 - `migrations/0002_seed.sql` — prestations, horaires provisoires.
+- `migrations/0003_admin.sql` — fonctions réservées à l’admin (réservation manuelle, déplacement).
 - `functions/notify` — e-mails (Resend). `functions/mark-paid` — marquer « payé » par API.
 - `tests/smoke.sql` — test de fumée à lancer sur une base **de test** (jamais en production).
 

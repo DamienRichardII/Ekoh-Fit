@@ -1,7 +1,7 @@
-# EKOHFIT — site front-end (v1, démonstration)
+# EKOHFIT — site front-end
 
 Next.js 15 (App Router) · React 19 · TypeScript strict · Tailwind CSS 3 · export statique.
-Front-end uniquement : aucun backend, paiement, authentification ni envoi d’e-mail.
+Front-end statique ; réservations, contact, paiement et administration passent par Supabase (voir ci-dessous).
 
 ## Installation et lancement
 ```bash
@@ -22,7 +22,7 @@ npm run typecheck && npm run lint
 - `src/data/services.ts` : prestations, tarifs, détails (source : grille tarifaire fournie).
 - `src/data/media.ts` : photos, vidéos, photo du hero et portrait (avec point de focus `pos` pour les recadrages). Médias optimisés dans `public/media/photos` et `public/media/videos`.
 - `src/data/faq.ts`, `src/app/avis/page.tsx` (tableau `reviews`, vide tant qu’aucun avis vérifié).
-- `src/data/demo.ts` : données FICTIVES de l’espace client et de l’admin.
+- `src/components/admin/` : espace d’administration (`/admin/`).
 - Couleurs : `tailwind.config.ts` (Navy #0F1B28, Champagne Gold #D7B756, Off White #F5F5F5).
 
 ## Ressources manquantes
@@ -43,4 +43,4 @@ Backend de réservation et agenda, e-mails transactionnels, authentification ré
 
 ## Backend (Supabase)
 
-Le backend (réservations, contact, paiement par lien Revolut, administration) est dans `supabase/` : voir `supabase/README.md`. Variables : `.env.example`. Sans variables, le site reste en mode démonstration.
+Le backend (réservations, contact, paiement par lien Revolut, administration) est dans `supabase/` : voir `supabase/README.md`. Variables : `.env.example`. Sans variables, les pages de réservation, de suivi et d’administration affichent « indisponible ».

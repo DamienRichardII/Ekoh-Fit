@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Info } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getService, services } from "@/data/services";
 import { Button } from "@/components/Button";
 import { Media } from "@/components/Media";
@@ -26,7 +26,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div>
             {s.tag && <p className="mb-3 w-fit rounded-pill bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy">{s.tag}</p>}
             <SectionHeading as="h1" title={s.title} lead={s.description} />
-            {!s.verified && <p className="mt-4 flex gap-2 rounded-lg bg-gold/25 p-3 text-sm font-medium"><Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />Contenu suggéré par la maquette, à confirmer avec la coach.</p>}
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <div><h2 className="mb-2 text-2xl">Public concerné</h2><p className="text-navy/80">{s.audience}{s.ageNote ? ` ${s.ageNote}.` : ""}{s.capacity ? ` ${s.capacity}.` : ""}</p></div>
               <div><h2 className="mb-2 text-2xl">Tarif</h2><p className="text-xl font-extrabold">{s.price ?? "Sur devis"}</p>{s.priceNote && <p className="text-sm text-navy/75">{s.priceNote}</p>}</div>

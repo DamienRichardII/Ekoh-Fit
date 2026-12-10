@@ -7,7 +7,7 @@ import { Media } from "@/components/Media";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { domains } from "@/data/site";
-import { heroPhoto, aboutPhoto } from "@/data/media";
+import { heroPhoto, homeAboutPhoto } from "@/data/media";
 import { profile } from "@/data/profile";
 import { reviews } from "@/data/reviews";
 import { site, portfolioUrl } from "@/data/site";
@@ -60,7 +60,7 @@ export default function Home() {
       {/* À PROPOS */}
       <section className="on-light section-y bg-offwhite">
         <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-          <Reveal><div className="zoom-frame overflow-hidden rounded-card"><Media src={aboutPhoto?.src ?? null} pos={aboutPhoto?.pos} alt="Portrait de la coach EKOHFIT" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" /></div></Reveal>
+          <Reveal><div className="zoom-frame overflow-hidden rounded-card"><Media src={homeAboutPhoto?.src ?? null} pos={homeAboutPhoto?.pos} alt="Portrait de la coach EKOHFIT" label="Portrait de la coach à ajouter" sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full" /></div></Reveal>
           <Reveal delay={120}>
             <SectionHeading eyebrow="À propos" title={site.coachName ?? "La coach EKOHFIT"} lead={profile.bio[0]} />
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-navy/15 pt-6">
